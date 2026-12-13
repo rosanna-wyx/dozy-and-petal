@@ -1,0 +1,52 @@
+{
+  "slug": "meadow-wicker-flower-basket",
+  "order": 3,
+  "featured": true,
+  "category": "flower-baskets",
+  "name": {
+    "ja": "陽だまりの編み花フラワーバスケット",
+    "en": "Sunlit Garden Crochet Flower Basket",
+    "zh": "暖阳庭院手钩花艺藤编花篮"
+  },
+  "subtitle": {
+    "ja": "花瓶いらずでそのまま飾れる、ナチュラルな籐かご仕立てのアレンジメント",
+    "en": "Ready-to-display woven basket brimming with hand-crocheted garden blooms",
+    "zh": "无需另备花瓶即可直接陈设的自然藤编花篮作品"
+  },
+  "description": {
+    "ja": "自然素材のバスケットに、手編みのローズやラナンキュラス、小花、セージグリーンの葉をふんわりとあしらったフラワーバスケットです。花器を用意する必要がなく、受け取ったその日から玄関やリビング、お祝いのテーブルにそのまま飾っていただけます。新築祝いや母の日、開店のお祝いなどにも選ばれているスタイルです。",
+    "en": "Set directly into a woven natural wicker basket, this arrangement gathers hand-crocheted garden roses, ranunculus, tiny white blossoms, and muted sage foliage. Because no separate vase is required, it makes an effortless, warm gift for housewarmings, Mother's Day, or welcoming spaces.",
+    "zh": "在天然藤编花篮中错落盛放着手钩玫瑰、洋牡丹、白色碎花与鼠尾草绿叶片。无需另外准备花瓶，收到当日即可直接摆放在玄关、客厅或餐桌之上，尤为适合作为乔迁之喜、母亲节或开业祝福的温暖花礼。"
+  },
+  "images": [
+    {
+      "src": "/images/products/basket-garden.webp",
+      "width": 1000,
+      "height": 1334,
+      "alt": {
+        "ja": "木製ベンチの上に置かれた手編みのバラと小花のフラワーバスケット",
+        "en": "Woven wicker flower basket filled with handmade crochet roses, ranunculus, and sage leaves",
+        "zh": "摆放在木凳上的手工钩织玫瑰与小花藤编花篮"
+      },
+      "isDemoStandIn": true
+    }
+  ],
+  "video": null,
+  "dimensions": null,
+  "craftingHours": null,
+  "materials": null,
+  "priceJpy": null,
+  "priceNote": null,
+  "availability": "ready-made",
+  "confirmedInventory": false,
+  "customizationInfo": {
+    "ja": "季節の完成品バスケットのほか、ご予算やお部屋のトーンに合わせたオーダー制作（約1ヶ月）も承ります。",
+    "en": "Offered in ready-made seasonal editions as well as custom color palettes tailored to your interior (~1 month).",
+    "zh": "提供现货款式，亦可根据家居色调与预算预约专属定制（工期约 1 个月）。"
+  },
+  "purchaseLinks": {
+    "minne": null,
+    "creema": null,
+    "instagram": null
+  }
+}

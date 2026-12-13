@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChannelDirectory from './ChannelDirectory.astro';
+import { type Locale } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { localePath } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUI(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.shop.title}
+  description={ui.shop.lead}
+  currentPath="shop"
+>
+  <section class="section surface-ivory">
+    <div class="wrap">
+      <header class="shop-intro">
+        <p class="eyebrow" translate="no">{ui.shop.eyebrow}</p>
+        <h1 class="h-hero">{ui.shop.title}</h1>
+        <p class="lead">{ui.shop.lead}</p>
+      </header>
+
+      <ChannelDirectory locale={locale} />
+
+      <div class="shop-guidance">
+        <div class="shop-guidance__col">
+          <h2 class="h-card">{ui.shop.readyMadeTitle}</h2>
+          <p>{ui.shop.readyMadeBody}</p>
+          <div style="margin-top: 16px;">
+            <a href={localePath(locale, 'collection')} class="link-editorial">
+              <span class="link-editorial__label">{ui.hero.ctaPrimary}</span>
+              <span class="link-editorial__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="shop-guidance__col">
+          <h2 class="h-card">{ui.shop.customOrderTitle}</h2>
+          <p>{ui.shop.customOrderBody}</p>
+          <div style="margin-top: 16px;">
+            <a href={localePath(locale, 'custom-orders')} class="btn btn-primary">
+              <span>{ui.shop.goToCustomComposer}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="future-commerce-note">
+        <h2 class="future-commerce-note__title">{ui.shop.futureNoteTitle}</h2>
+        <p>{ui.shop.futureNoteBody}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .shop-intro {
+    max-width: 68ch;
+    margin-bottom: 44px;
+  }
+
+  .shop-guidance {
+    margin-top: 56px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  @media (min-width: 820px) {
+    .shop-guidance {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 56px;
+    }
+  }
+
+  .shop-guidance__col p {
+    margin: 12px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+
+  .future-commerce-note {
+    margin-top: 56px;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-hairline);
+    padding: 24px 28px;
+    max-width: 72ch;
+  }
+
+  .future-commerce-note__title {
+    margin: 0 0 8px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .future-commerce-note p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+  }
+</style>

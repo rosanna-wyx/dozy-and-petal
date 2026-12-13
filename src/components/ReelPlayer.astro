@@ -1,0 +1,304 @@
+---
+import type { Locale } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  posterSrc: string;
+  posterAlt: string;
+  posterWidth?: number;
+  posterHeight?: number;
+  mp4Src?: string;
+  webmSrc?: string;
+  durationSeconds?: number;
+  externalUrl?: string | null;
+}
+
+const {
+  locale,
+  title,
+  posterSrc,
+  posterAlt,
+  posterWidth = 900,
+  posterHeight = 1600,
+  mp4Src,
+  webmSrc,
+  durationSeconds,
+  externalUrl = null,
+} = Astro.props;
+
+const ui = getUI(locale);
+const resolvedPoster = withBase(posterSrc);
+const resolvedMp4 = mp4Src ? withBase(mp4Src) : undefined;
+const resolvedWebm = webmSrc ? withBase(webmSrc) : undefined;
+const hasLocalVideo = Boolean(resolvedMp4 || resolvedWebm);
+
+const formattedDuration = durationSeconds
+  ? `0:${String(Math.round(durationSeconds)).padStart(2, '0')}`
+  : null;
+---
+
+<div class="reel-player" data-reel-player>
+  <div class="reel-player__stage">
+    {
+      hasLocalVideo ? (
+        <>
+          <video
+            class="reel-player__video"
+            poster={resolvedPoster}
+            preload="none"
+            playsinline
+            loop
+            muted
+            aria-label={title}
+          >
+            {resolvedWebm && <source src={resolvedWebm} type="video/webm" />}
+            {resolvedMp4 && <source src={resolvedMp4} type="video/mp4" />}
+            <p>{ui.journal.videoFallbackNote}</p>
+          </video>
+
+          <img
+            src={resolvedPoster}
+            alt={posterAlt}
+            width={posterWidth}
+            height={posterHeight}
+            loading="lazy"
+            decoding="async"
+            class="reel-player__poster-img"
+            data-reel-poster
+          />
+
+          <button
+            type="button"
+            class="reel-player__toggle"
+            data-reel-toggle
+            data-play-label={`${ui.a11y.playVideo}: ${title}`}
+            data-pause-label={`${ui.a11y.pauseVideo}: ${title}`}
+            aria-label={`${ui.a11y.playVideo}: ${title}`}
+            aria-pressed="false"
+          >
+            <span class="reel-player__disc" aria-hidden="true">
+              <svg class="icon-play" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4.5 3.2L12.8 8L4.5 12.8V3.2Z" fill="currentColor" />
+              </svg>
+              <svg class="icon-pause" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="4" y="3.5" width="2.6" height="9" fill="currentColor" />
+                <rect x="9.4" y="3.5" width="2.6" height="9" fill="currentColor" />
+              </svg>
+            </span>
+          </button>
+
+          {formattedDuration && (
+            <span class="reel-player__badge" aria-hidden="true" translate="no">
+              9:16 · {formattedDuration}
+            </span>
+          )}
+        </>
+      ) : (
+        <>
+          <img
+            src={resolvedPoster}
+            alt={posterAlt}
+            width={posterWidth}
+            height={posterHeight}
+            loading="lazy"
+            decoding="async"
+            class="reel-player__poster-only"
+          />
+          {externalUrl && (
+            <a
+              href={externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="reel-player__external"
+            >
+              {ui.journal.externalVideoLink} →
+            </a>
+          )}
+        </>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  function initReelPlayers() {
+    const players = document.querySelectorAll<HTMLElement>('[data-reel-player]');
+    players.forEach((container) => {
+      if (container.dataset.initialized === 'true') return;
+      container.dataset.initialized = 'true';
+
+      const video = container.querySelector<HTMLVideoElement>('video');
+      const toggle = container.querySelector<HTMLButtonElement>('[data-reel-toggle]');
+      const posterImg = container.querySelector<HTMLImageElement>('[data-reel-poster]');
+
+      if (!video || !toggle) return;
+
+      const updateUI = (playing: boolean) => {
+        container.classList.toggle('is-playing', playing);
+        toggle.setAttribute('aria-pressed', String(playing));
+        const label = playing
+          ? toggle.getAttribute('data-pause-label')
+          : toggle.getAttribute('data-play-label');
+        if (label) toggle.setAttribute('aria-label', label);
+        if (posterImg) {
+          posterImg.style.opacity = playing ? '0' : '1';
+        }
+      };
+
+      toggle.addEventListener('click', () => {
+        if (video.paused) {
+          // Pause any other playing vertical reels cleanly
+          document.querySelectorAll<HTMLVideoElement>('[data-reel-player] video').forEach((other) => {
+            if (other !== video && !other.paused) {
+              other.pause();
+            }
+          });
+          video.play().then(() => updateUI(true)).catch(() => updateUI(false));
+        } else {
+          video.pause();
+          updateUI(false);
+        }
+      });
+
+      video.addEventListener('pause', () => updateUI(false));
+      video.addEventListener('play', () => updateUI(true));
+    });
+  }
+
+  initReelPlayers();
+</script>
+
+<style>
+  .reel-player {
+    position: relative;
+    width: 100%;
+  }
+
+  .reel-player__stage {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    background-color: var(--bg-linen);
+    border: 1px solid var(--border-hairline);
+    overflow: hidden;
+  }
+
+  .reel-player__video,
+  .reel-player__poster-img,
+  .reel-player__poster-only {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .reel-player__poster-img {
+    pointer-events: none;
+    transition: opacity 280ms var(--ease-ui), transform 650ms var(--ease-editorial);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .reel-player:not(.is-playing):hover .reel-player__poster-img {
+      transform: scale(1.025);
+    }
+  }
+
+  .reel-player__toggle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .reel-player__toggle:focus-visible {
+    outline: 2px solid var(--accent-botanical);
+    outline-offset: -4px;
+  }
+
+  .reel-player__disc {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: rgba(250, 248, 243, 0.92);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 160ms var(--ease-ui),
+      background-color 160ms var(--ease-ui),
+      opacity 200ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .reel-player__toggle:hover .reel-player__disc {
+      background-color: var(--bg-ivory);
+      transform: scale(1.06);
+    }
+  }
+
+  .reel-player.is-playing .reel-player__disc {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+    background-color: rgba(44, 39, 35, 0.78);
+    border-color: rgba(250, 248, 243, 0.35);
+    color: var(--on-dark);
+  }
+
+  .icon-pause {
+    display: none;
+  }
+
+  .reel-player.is-playing .icon-play {
+    display: none;
+  }
+
+  .reel-player.is-playing .icon-pause {
+    display: block;
+  }
+
+  .reel-player__badge {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 2;
+    pointer-events: none;
+    background-color: rgba(250, 248, 243, 0.9);
+    color: var(--ink-primary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .reel-player__external {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 2;
+    background-color: rgba(250, 248, 243, 0.95);
+    color: var(--ink-primary);
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid var(--border-strong);
+  }
+</style>

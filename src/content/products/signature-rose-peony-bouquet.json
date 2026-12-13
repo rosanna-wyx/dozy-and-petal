@@ -1,0 +1,76 @@
+{
+  "slug": "signature-rose-peony-bouquet",
+  "order": 1,
+  "featured": true,
+  "category": "bouquets",
+  "name": {
+    "ja": "シグネチャー・手編みローズ＆ピオニー花束",
+    "en": "Signature Rose & Peony Crochet Bouquet",
+    "zh": "经典玫瑰与芍药手工钩织花束"
+  },
+  "subtitle": {
+    "ja": "くすみローズとアイボリーの花々を束ねた、存在感のある大判ブーケ",
+    "en": "Full-scale presentation bouquet in dusty rose, warm ivory, and sage",
+    "zh": "融合灰粉玫瑰、暖象牙白与鼠尾草绿的大号代表作花束"
+  },
+  "description": {
+    "ja": "花びらを一枚ずつ丁寧に編み重ねたピオニーとガーデンローズに、素朴なデイジーとユーカリの葉を添えたシグネチャー花束です。約40〜50cmのゆとりあるサイズ感で、一束あたり5〜8時間の手仕事をかけてお仕立てしています。大切な記念日の贈り物や、お部屋の主役となるインテリアフラワーとしていつまでも咲き続けます。",
+    "en": "Our signature arrangement brings together layered hand-crocheted peonies, ivory garden roses, daisies, and sage eucalyptus foliage wrapped in natural linen paper. Measuring approximately 40–50 cm and requiring 5–8 hours of continuous handwork, it is crafted to remain an enduring keepsake for milestones and quiet rooms alike.",
+    "zh": "将逐片钩织层叠的芍药、暖白花园玫瑰与质朴雏菊、尤加利叶温柔相束，外裹自然亚麻质感包装纸。整束花约 40–50 cm，需耗费 5–8 小时纯手工精细钩织与枝叶塑形，无论是重要纪念日赠礼还是居家陈设，都能长久留存初见时的温柔。"
+  },
+  "images": [
+    {
+      "src": "/images/products/bouquet-signature.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": {
+        "ja": "リネン紙で包まれたくすみピンクとアイボリーの手編みローズ・ピオニー花束",
+        "en": "Handmade crochet flower bouquet of dusty rose peonies, ivory roses, daisies, and sage leaves wrapped in linen paper",
+        "zh": "以亚麻纸包裹的灰粉色与象牙白手工钩织玫瑰芍药花束"
+      },
+      "isDemoStandIn": true
+    },
+    {
+      "src": "/images/studio/wrapping-linen-bouquet.webp",
+      "width": 900,
+      "height": 1600,
+      "alt": {
+        "ja": "リボンと和紙・リネンで丁寧にラッピングされた手編みの花束ディテール",
+        "en": "Wrapping detail of a handmade crochet flower bouquet tied with blush cotton ribbon",
+        "zh": "系有浅粉棉质丝带的手工钩织花束包装细节"
+      },
+      "isDemoStandIn": true
+    }
+  ],
+  "video": {
+    "mp4": "/videos/reel-wrapping-gift.mp4",
+    "webm": "/videos/reel-wrapping-gift.webm",
+    "poster": "/images/studio/wrapping-linen-bouquet.webp",
+    "externalUrl": null
+  },
+  "dimensions": {
+    "ja": "全長 約 40–50 cm（シグネチャーサイズ）",
+    "en": "Approx. 40–50 cm height (Signature scale)",
+    "zh": "总长约 40–50 cm（代表性经典规格）"
+  },
+  "craftingHours": {
+    "ja": "約 5–8 時間（ひと編みずつ手作業で制作）",
+    "en": "Approx. 5–8 hours of hand-crocheting & shaping",
+    "zh": "约 5–8 小时纯手工钩织与组装"
+  },
+  "materials": null,
+  "priceJpy": null,
+  "priceNote": null,
+  "availability": "ready-made",
+  "confirmedInventory": false,
+  "customizationInfo": {
+    "ja": "完成品を中心にご用意しております。配色変更や花材の組み合わせ変更をご希望の場合は、オーダーメイド（制作目安：約1ヶ月）にて承ります。",
+    "en": "Primarily offered as ready-made pieces. Custom color palettes and flower combinations are available upon inquiry (approx. 1 month crafting time).",
+    "zh": "日常以现货作品为主；如需调整配色或花材组合，欢迎预约专属定制（制作周期约 1 个月）。"
+  },
+  "purchaseLinks": {
+    "minne": null,
+    "creema": null,
+    "instagram": null
+  }
+}

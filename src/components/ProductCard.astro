@@ -1,0 +1,147 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SITE_CONFIG, tText, type Locale } from '../config/site';
+import { getUI, PRODUCT_CATEGORIES } from '../i18n/ui';
+import { formatJpy, localePath, withBase } from '../utils/paths';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+  locale: Locale;
+  index?: number;
+  eager?: boolean;
+}
+
+const { product, locale, index = 0, eager = false } = Astro.props;
+const data = product.data;
+const ui = getUI(locale);
+
+const primaryImage = data.images[0];
+const categoryObj = PRODUCT_CATEGORIES.find((c) => c.id === data.category);
+const categoryLabel = categoryObj ? tText(categoryObj.label, locale) : data.category;
+
+const isDemo = SITE_CONFIG.demoAssetMode || primaryImage.isDemoStandIn;
+const statusText = isDemo && !data.confirmedInventory
+  ? ui.collection.statusPreview
+  : data.availability === 'custom-order'
+    ? ui.collection.statusCustom
+    : ui.collection.statusReady;
+
+const statusDotClass =
+  data.availability === 'custom-order' ? 'status-dot status-dot--rose' : 'status-dot';
+
+const priceLabel =
+  data.priceJpy !== null
+    ? formatJpy(data.priceJpy, locale)
+    : data.priceNote
+      ? tText(data.priceNote, locale)
+      : ui.collection.pricePending;
+
+const indexStr = String(index + 1).padStart(2, '0');
+---
+
+<article class="product-tile" data-category={data.category}>
+  <a href={localePath(locale, `collection/${data.slug}`)} class="product-tile__link">
+    <div class="photo-frame photo-frame--4x5 product-tile__media">
+      <img
+        src={withBase(primaryImage.src)}
+        alt={tText(primaryImage.alt, locale)}
+        width={primaryImage.width}
+        height={primaryImage.height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </div>
+
+    <div class="product-tile__meta">
+      <div class="product-tile__top-row">
+        <span class="product-tile__cat">
+          <span class="product-tile__idx" translate="no">{indexStr}</span>
+          <span>{categoryLabel}</span>
+        </span>
+        <span class="status-pill">
+          <span class={statusDotClass} aria-hidden="true"></span>
+          <span>{statusText}</span>
+        </span>
+      </div>
+
+      <h3 class="h-card product-tile__title">{tText(data.name, locale)}</h3>
+      <p class="product-tile__subtitle">{tText(data.subtitle, locale)}</p>
+      <p class="product-tile__price">{priceLabel}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .product-tile {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-tile__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .product-tile__media {
+    border: 1px solid var(--border-hairline);
+  }
+
+  .product-tile__meta {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .product-tile__top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .product-tile__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .product-tile__idx {
+    font-family: var(--font-en-serif);
+    font-size: 0.9rem;
+    color: var(--ink-subtle);
+  }
+
+  .product-tile__title {
+    margin-top: 2px;
+    transition: color 150ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .product-tile__link:hover .product-tile__title {
+      color: var(--accent-botanical);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+  }
+
+  .product-tile__subtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .product-tile__price {
+    margin: 4px 0 0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

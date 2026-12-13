@@ -1,0 +1,286 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReelPlayer from './ReelPlayer.astro';
+import { tText, type Locale } from '../config/site';
+import { getUI, JOURNAL_CATEGORIES } from '../i18n/ui';
+import { formatEditorialDate, localePath } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUI(locale);
+
+const entries = (await getCollection('journal')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.journal.title}
+  description={ui.journal.lead}
+  currentPath="journal"
+>
+  <section class="section surface-ivory">
+    <div class="wrap">
+      <header class="journal-intro">
+        <p class="eyebrow" translate="no">{ui.journal.eyebrow}</p>
+        <h1 class="h-hero">{ui.journal.title}</h1>
+        <p class="h-whisper">{ui.journal.englishSubtitle}</p>
+        <p class="lead">{ui.journal.lead}</p>
+      </header>
+
+      <!-- Editorial Theme Filter -->
+      <div class="filter-bar" role="region" aria-label={ui.journal.filterLabel}>
+        <div class="filter-bar__buttons" role="group" aria-label={ui.journal.filterLabel}>
+          {
+            JOURNAL_CATEGORIES.map((cat) => (
+              <button
+                type="button"
+                class="filter-chip"
+                data-journal-filter={cat.id}
+                aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+              >
+                {tText(cat.label, locale)}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Editorial Magazine Feed (9:16 Vertical Film + Essay Pairings) -->
+      <div class="journal-magazine">
+        {
+          entries.map((entry, idx) => {
+            const cat = JOURNAL_CATEGORIES.find((c) => c.id === entry.data.category);
+            const catLabel = cat ? tText(cat.label, locale) : entry.data.category;
+            const volNumber = `Vol. ${String(idx + 1).padStart(2, '0')}`;
+
+            return (
+              <article class="journal-feature" data-journal-item={entry.data.category}>
+                <div class="journal-feature__reel">
+                  <ReelPlayer
+                    locale={locale}
+                    title={tText(entry.data.title, locale)}
+                    posterSrc={entry.data.poster.src}
+                    posterAlt={tText(entry.data.poster.alt, locale)}
+                    posterWidth={entry.data.poster.width}
+                    posterHeight={entry.data.poster.height}
+                    mp4Src={entry.data.video?.mp4}
+                    webmSrc={entry.data.video?.webm}
+                    durationSeconds={entry.data.video?.durationSeconds}
+                    externalUrl={entry.data.video?.externalUrl}
+                  />
+                </div>
+
+                <div class="journal-feature__editorial">
+                  <div class="journal-feature__meta">
+                    <span class="journal-feature__vol" translate="no">{volNumber}</span>
+                    <span aria-hidden="true">—</span>
+                    <span>{catLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime={entry.data.publishedDate}>
+                      {formatEditorialDate(entry.data.publishedDate, locale)}
+                    </time>
+                  </div>
+
+                  <h2 class="h-section journal-feature__title">
+                    <a href={localePath(locale, `journal/${entry.data.slug}`)}>
+                      {tText(entry.data.title, locale)}
+                    </a>
+                  </h2>
+
+                  <p class="journal-feature__excerpt">{tText(entry.data.excerpt, locale)}</p>
+
+                  <div class="journal-feature__prose">
+                    {entry.data.body.slice(0, 1).map((p) => (
+                      <p>{tText(p, locale)}</p>
+                    ))}
+                  </div>
+
+                  <div style="margin-top: 16px;">
+                    <a
+                      href={localePath(locale, `journal/${entry.data.slug}`)}
+                      class="link-editorial"
+                    >
+                      <span class="link-editorial__label">{ui.journal.readEntry}</span>
+                      <span class="link-editorial__arrow" aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-journal-filter]');
+  const journalItems = document.querySelectorAll<HTMLElement>('[data-journal-item]');
+
+  function setJournalFilter(cat: string, syncUrl = true) {
+    filterBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-journal-filter') === cat));
+    });
+
+    journalItems.forEach((item) => {
+      const itemCat = item.getAttribute('data-journal-item');
+      item.hidden = !(cat === 'all' || itemCat === cat);
+    });
+
+    if (syncUrl) {
+      const url = new URL(window.location.href);
+      if (cat === 'all') url.searchParams.delete('theme');
+      else url.searchParams.set('theme', cat);
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+
+  const initialTheme = new URLSearchParams(window.location.search).get('theme');
+  if (
+    initialTheme &&
+    Array.from(filterBtns).some((b) => b.getAttribute('data-journal-filter') === initialTheme)
+  ) {
+    setJournalFilter(initialTheme, false);
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setJournalFilter(btn.getAttribute('data-journal-filter') || 'all', true);
+    });
+  });
+</script>
+
+<style>
+  .journal-intro {
+    max-width: 68ch;
+    margin-bottom: 36px;
+  }
+
+  .filter-bar {
+    padding-block: 16px;
+    margin-bottom: 48px;
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .filter-bar__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-chip {
+    min-height: 44px;
+    padding: 8px 16px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    transition: background-color 150ms var(--ease-ui), color 150ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filter-chip:hover {
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+    }
+  }
+
+  .filter-chip[aria-pressed='true'] {
+    background-color: var(--accent-botanical);
+    color: var(--on-dark);
+    font-weight: 500;
+  }
+
+  .journal-magazine {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .journal-feature {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .journal-feature:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 860px) {
+    .journal-feature {
+      grid-template-columns: 340px 1fr;
+      gap: 56px;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .journal-feature {
+      grid-template-columns: 380px 1fr;
+      gap: 72px;
+    }
+  }
+
+  .journal-feature__reel {
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .journal-feature__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+
+  .journal-feature__vol {
+    font-family: var(--font-en-serif);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent-botanical);
+  }
+
+  .journal-feature__title {
+    margin-bottom: 16px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .journal-feature__title a:hover {
+      color: var(--accent-botanical);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+  }
+
+  .journal-feature__excerpt {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink-primary);
+    margin: 0 0 16px;
+    max-width: 58ch;
+  }
+
+  .journal-feature__prose p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--ink-muted);
+    max-width: 58ch;
+  }
+</style>

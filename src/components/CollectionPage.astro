@@ -1,0 +1,211 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from './ProductCard.astro';
+import { SITE_CONFIG, tText, type Locale } from '../config/site';
+import { getUI, PRODUCT_CATEGORIES } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUI(locale);
+
+const products = (await getCollection('products')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.collection.title}
+  description={ui.collection.lead}
+  currentPath="collection"
+>
+  <section class="section surface-ivory">
+    <div class="wrap">
+      <header class="page-intro">
+        <p class="eyebrow" translate="no">{ui.collection.eyebrow}</p>
+        <h1 class="h-hero">{ui.collection.title}</h1>
+        <p class="lead">{ui.collection.lead}</p>
+      </header>
+
+      {
+        SITE_CONFIG.demoAssetMode && (
+          <div class="collection-demo-note" role="note">
+            <p>{ui.collection.demoNotice}</p>
+          </div>
+        )
+      }
+
+      <!-- Accessible URL-synced Category Filter -->
+      <div class="filter-bar" role="region" aria-label={ui.collection.filterLabel}>
+        <div class="filter-bar__buttons" role="group" aria-label={ui.collection.filterLabel}>
+          {
+            PRODUCT_CATEGORIES.map((cat) => (
+              <button
+                type="button"
+                class="filter-chip"
+                data-filter-btn={cat.id}
+                aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+              >
+                {tText(cat.label, locale)}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="collection-grid" id="product-collection-grid">
+        {
+          products.map((product, idx) => (
+            <div class="collection-grid__item" data-product-item={product.data.category}>
+              <ProductCard product={product} locale={locale} index={idx} />
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="empty-state" id="collection-empty-state" hidden aria-live="polite">
+        {ui.collection.emptyFilter}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+  const items = document.querySelectorAll<HTMLElement>('[data-product-item]');
+  const emptyState = document.getElementById('collection-empty-state');
+
+  function applyCategory(category: string, updateUrl = true) {
+    let visibleCount = 0;
+
+    buttons.forEach((btn) => {
+      const isSelected = btn.getAttribute('data-filter-btn') === category;
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    items.forEach((item) => {
+      const itemCat = item.getAttribute('data-product-item');
+      const show = category === 'all' || itemCat === category;
+      item.hidden = !show;
+      if (show) visibleCount++;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (category === 'all') {
+        url.searchParams.delete('category');
+      } else {
+        url.searchParams.set('category', category);
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+
+  // Initialize from URL query param (`?category=bouquets`)
+  const params = new URLSearchParams(window.location.search);
+  const initialCat = params.get('category');
+  if (initialCat && Array.from(buttons).some((b) => b.getAttribute('data-filter-btn') === initialCat)) {
+    applyCategory(initialCat, false);
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-filter-btn') || 'all';
+      applyCategory(cat, true);
+    });
+  });
+</script>
+
+<style>
+  .page-intro {
+    max-width: 68ch;
+    margin-bottom: 32px;
+  }
+
+  .collection-demo-note {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-hairline);
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+  }
+
+  .collection-demo-note p {
+    margin: 0;
+  }
+
+  .filter-bar {
+    padding-block: 16px;
+    margin-bottom: 40px;
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .filter-bar__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-chip {
+    min-height: 44px;
+    padding: 8px 18px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    transition:
+      background-color 150ms var(--ease-ui),
+      color 150ms var(--ease-ui),
+      border-color 150ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filter-chip:hover {
+      color: var(--ink-primary);
+      background-color: var(--bg-cream);
+    }
+  }
+
+  .filter-chip[aria-pressed='true'] {
+    background-color: var(--accent-botanical);
+    border-color: var(--accent-botanical);
+    color: var(--on-dark);
+    font-weight: 500;
+  }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px 28px;
+  }
+
+  @media (min-width: 680px) {
+    .collection-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .collection-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .empty-state {
+    padding: 48px 0;
+    font-size: 1rem;
+    color: var(--ink-muted);
+  }
+</style>

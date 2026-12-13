@@ -1,0 +1,52 @@
+{
+  "slug": "seasonal-camellia-botanical-arrangement",
+  "order": 5,
+  "featured": false,
+  "category": "seasonal",
+  "name": {
+    "ja": "季節の椿とダリアのボタニカルアレンジ",
+    "en": "Seasonal Camellia & Dahlia Botanical Study",
+    "zh": "季节限定山茶与大丽花草木花艺"
+  },
+  "subtitle": {
+    "ja": "日本の四季の移ろいを映す、落ち着いたトーンの季節限定コレクション",
+    "en": "Limited seasonal color story inspired by quiet Japanese seasonal transitions",
+    "zh": "汲取日本四季流转灵感的柔和低饱和季节限定系列"
+  },
+  "description": {
+    "ja": "凛とした椿（カメリア）と柔らかなアプリコットトーンのダリアに、深みのあるオリーブセージの葉を合わせた季節のアレンジメントです。季節ごとの空気感や光を糸の色合いに映しとり、和洋どちらの空間にも静かに溶け込むバランスでお作りしています。",
+    "en": "Inspired by the subtle shift of light across Tokyo seasons, this arrangement pairs sculptural crochet camellias and warm apricot-blush dahlias with olive-sage leaves. Balanced to complement both traditional Japanese wood interiors and contemporary rooms.",
+    "zh": "以端庄温润的山茶花搭配柔和杏粉调大丽花与橄榄鼠尾草绿叶，将东京四季光影的微妙变化凝于纱线色彩之中，无论置于日式木质空间还是现代极简居室皆安静相融。"
+  },
+  "images": [
+    {
+      "src": "/images/products/seasonal-camellia.webp",
+      "width": 1000,
+      "height": 1334,
+      "alt": {
+        "ja": "陶器に活けられた手編みの椿とアプリコット色のダリアの季節アレンジ",
+        "en": "Seasonal handmade crochet camellias and dusty apricot dahlias in a stoneware vessel",
+        "zh": "插于粗陶花器中的手钩山茶花与杏粉色大丽花季节限定作品"
+      },
+      "isDemoStandIn": true
+    }
+  ],
+  "video": null,
+  "dimensions": null,
+  "craftingHours": null,
+  "materials": null,
+  "priceJpy": null,
+  "priceNote": null,
+  "availability": "ready-made",
+  "confirmedInventory": false,
+  "customizationInfo": {
+    "ja": "季節ごとの数量限定制作となります。ご希望の季節花材でのオーダー相談も承っております。",
+    "en": "Crafted in small seasonal batches. Custom inquiries inspired by seasonal motifs are also welcome.",
+    "zh": "按季节少量手作推出，亦支持以特定季节花材为灵感的定制咨询。"
+  },
+  "purchaseLinks": {
+    "minne": null,
+    "creema": null,
+    "instagram": null
+  }
+}

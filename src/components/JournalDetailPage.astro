@@ -1,0 +1,226 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReelPlayer from './ReelPlayer.astro';
+import { tText, type Locale } from '../config/site';
+import { getUI, JOURNAL_CATEGORIES } from '../i18n/ui';
+import { formatEditorialDate, localePath } from '../utils/paths';
+
+interface Props {
+  entry: CollectionEntry<'journal'>;
+  locale: Locale;
+}
+
+const { entry, locale } = Astro.props;
+const data = entry.data;
+const ui = getUI(locale);
+
+const cat = JOURNAL_CATEGORIES.find((c) => c.id === data.category);
+const catLabel = cat ? tText(cat.label, locale) : data.category;
+
+const otherEntries = (await getCollection('journal'))
+  .filter((item) => item.data.slug !== data.slug)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+---
+
+<BaseLayout
+  locale={locale}
+  title={tText(data.title, locale)}
+  description={tText(data.excerpt, locale)}
+  currentPath={`journal/${data.slug}`}
+  ogImage={data.poster.src}
+  ogType="article"
+>
+  <article class="section section--tight-top surface-ivory">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={localePath(locale, 'journal')} class="link-editorial">
+          <span aria-hidden="true">←</span>
+          <span class="link-editorial__label">{ui.journal.backToJournal}</span>
+        </a>
+      </nav>
+
+      <div class="article-layout">
+        <div class="article-layout__media">
+          <ReelPlayer
+            locale={locale}
+            title={tText(data.title, locale)}
+            posterSrc={data.poster.src}
+            posterAlt={tText(data.poster.alt, locale)}
+            posterWidth={data.poster.width}
+            posterHeight={data.poster.height}
+            mp4Src={data.video?.mp4}
+            webmSrc={data.video?.webm}
+            durationSeconds={data.video?.durationSeconds}
+            externalUrl={data.video?.externalUrl}
+          />
+        </div>
+
+        <div class="article-layout__content">
+          <div class="article-meta">
+            <span>{catLabel}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={data.publishedDate}>
+              {formatEditorialDate(data.publishedDate, locale)}
+            </time>
+            {data.video && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{ui.journal.formatLabel}</span>
+              </>
+            )}
+          </div>
+
+          <h1 class="h-hero article-title">{tText(data.title, locale)}</h1>
+          <p class="article-lead">{tText(data.excerpt, locale)}</p>
+
+          <div class="article-body">
+            {data.body.map((paragraph) => <p>{tText(paragraph, locale)}</p>)}
+          </div>
+
+          <div class="btn-row" style="margin-top: 40px;">
+            <a href={localePath(locale, 'collection')} class="btn btn-primary">
+              <span>{ui.hero.ctaPrimary}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href={localePath(locale, 'custom-orders')} class="btn btn-secondary">
+              <span>{ui.nav.custom}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    otherEntries.length > 0 && (
+      <section class="section surface-cream hairline-top">
+        <div class="wrap">
+          <h2 class="h-section" style="margin-bottom: 36px;">
+            {ui.journal.relatedHeading}
+          </h2>
+          <div class="related-grid">
+            {otherEntries.map((item) => (
+              <a
+                href={localePath(locale, `journal/${item.data.slug}`)}
+                class="related-item"
+              >
+                <span class="related-item__date">
+                  {formatEditorialDate(item.data.publishedDate, locale)}
+                </span>
+                <h3 class="h-card">{tText(item.data.title, locale)}</h3>
+                <p>{tText(item.data.excerpt, locale)}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    margin-bottom: 28px;
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .article-layout {
+      grid-template-columns: 380px 1fr;
+      gap: 64px;
+    }
+  }
+
+  .article-layout__media {
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+
+  .article-title {
+    margin-bottom: 20px;
+  }
+
+  .article-lead {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: var(--ink-primary);
+    margin: 0 0 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-hairline);
+    max-width: 58ch;
+  }
+
+  .article-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 58ch;
+  }
+
+  .article-body p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--ink-muted);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .related-item {
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 150ms var(--ease-ui), transform 150ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .related-item:hover {
+      border-color: var(--ink-primary);
+      transform: translateY(-2px);
+    }
+  }
+
+  .related-item__date {
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .related-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+</style>

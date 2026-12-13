@@ -1,0 +1,47 @@
+{
+  "slug": "choosing-botanical-yarn-palettes",
+  "order": 3,
+  "featured": true,
+  "publishedDate": "2026-12-03",
+  "category": "behind-the-scenes",
+  "title": {
+    "ja": "季節の色を探す、糸選びのパレット",
+    "en": "Composing a Botanical Yarn Palette Before the First Stitch",
+    "zh": "落针之前：挑选如自然草木般的柔和纱线色盘"
+  },
+  "excerpt": {
+    "ja": "アイボリー、ダスティローズ、セージグリーン。お部屋の光に馴染む落ち着いた糸色を並べて配色を決める工程。",
+    "en": "Laying out skeins of warm ivory, dusty rose, terracotta blush, and muted sage in daylight to balance tone and texture.",
+    "zh": "在自然天光下排布暖象牙白、灰粉玫瑰与鼠尾草绿棉线，让色彩在落针前先达成温和平衡。"
+  },
+  "body": [
+    {
+      "ja": "毛糸のお花が空間のなかで上品に見えるかどうかは、編み始める前の「色選び」で大きく決まります。彩度を抑えた自然なトーンを重ねることで、生花のような奥行きが生まれます。",
+      "en": "Whether a crochet bouquet feels refined inside a room begins long before the hook touches yarn. Pairing desaturated botanical tones creates subtle depth rather than harsh contrast.",
+      "zh": "一束手钩花能否在室内空间中显得雅致耐看，很大程度上取决于落针前的色彩克制。低饱和度的自然草木灰调相互叠搭，能呈现出近似真实花材的柔和层次。"
+    },
+    {
+      "ja": "オーダーメイドのご相談でも、贈る方のイメージやお部屋の雰囲気を伺いながら、このように糸玉を並べて配色をご提案しています。",
+      "en": "For custom commissions, we compose bespoke yarn palettes in natural window light so every shade harmonizes with your occasion and interior.",
+      "zh": "在每一次专属定制沟通中，我们也会像这样在窗边自然光下为您比对纱线球，调配最契合收礼人气质的色彩组合。"
+    }
+  ],
+  "poster": {
+    "src": "/images/studio/yarn-palette-morning.webp",
+    "width": 900,
+    "height": 1600,
+    "alt": {
+      "ja": "木製のテーブルに並べられたアイボリー、くすみピンク、セージグリーンのコットン毛糸玉と花パーツ",
+      "en": "Cotton yarn balls in warm ivory, dusty rose, and muted sage arranged beside finished crochet blooms on an oak table",
+      "zh": "木桌上排列的暖象牙白、灰粉色与鼠尾草绿棉线团及手钩花朵"
+    },
+    "isDemoStandIn": true
+  },
+  "video": {
+    "mp4": "/videos/reel-yarn-palette.mp4",
+    "webm": "/videos/reel-yarn-palette.webm",
+    "durationSeconds": 6,
+    "aspectRatio": "9:16",
+    "externalUrl": null
+  }
+}

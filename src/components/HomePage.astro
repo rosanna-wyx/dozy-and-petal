@@ -1,0 +1,466 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from './ProductCard.astro';
+import ReelPlayer from './ReelPlayer.astro';
+import ChannelDirectory from './ChannelDirectory.astro';
+import { tText, type Locale } from '../config/site';
+import { getUI, JOURNAL_CATEGORIES } from '../i18n/ui';
+import { formatEditorialDate, localePath, withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUI(locale);
+
+const allProducts = (await getCollection('products')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featuredProducts = allProducts.filter((p) => p.data.featured).slice(0, 3);
+
+const allJournal = (await getCollection('journal')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featuredJournal = allJournal.slice(0, 3);
+---
+
+<BaseLayout locale={locale} currentPath="">
+  <!-- 1. Cinematic Asymmetric Hero -->
+  <section class="hero surface-ivory">
+    <div class="wrap hero__grid">
+      <div class="hero__content hero-animate-text">
+        <p class="eyebrow" translate="no">{ui.hero.eyebrow}</p>
+        <h1 class="h-hero">{ui.hero.headline}</h1>
+        <p class="h-whisper">{ui.hero.englishWhisper}</p>
+        <p class="lead hero__lead">{ui.hero.lead}</p>
+
+        <div class="btn-row hero__actions">
+          <a href={localePath(locale, 'collection')} class="btn btn-primary">
+            <span>{ui.hero.ctaPrimary}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href={localePath(locale, 'story')} class="btn btn-secondary">
+            <span>{ui.hero.ctaSecondary}</span>
+          </a>
+        </div>
+
+        <div class="hero__fact">
+          <span class="hero__fact-label">{ui.hero.factLabel}</span>
+          <p class="hero__fact-value">{ui.hero.factValue}</p>
+        </div>
+      </div>
+
+      <div class="hero__media-col hero-animate-media">
+        <div class="photo-frame photo-frame--4x5 hero__photo">
+          <img
+            src={withBase('/images/brand/hero-bouquet.webp')}
+            alt={tText(allProducts[0].data.images[0].alt, locale)}
+            width="1200"
+            height="1600"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Curated Collection Preview -->
+  <section class="section surface-ivory hairline-top">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" translate="no">{ui.home.collectionEyebrow}</p>
+          <h2 class="h-section">{ui.home.collectionTitle}</h2>
+          <p class="lead">{ui.home.collectionLead}</p>
+        </div>
+        <a href={localePath(locale, 'collection')} class="link-editorial">
+          <span class="link-editorial__label">{ui.home.viewAllCollection}</span>
+          <span class="link-editorial__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="product-grid-3">
+        {
+          featuredProducts.map((product, idx) => (
+            <ProductCard product={product} locale={locale} index={idx} eager={true} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Quiet Craftsmanship Storytelling -->
+  <section class="section surface-cream hairline-top">
+    <div class="wrap craft-split">
+      <div class="craft-split__media">
+        <div class="photo-frame photo-frame--3x4 craft-split__frame">
+          <img
+            src={withBase('/images/studio/process-crocheting-petal.webp')}
+            alt={tText(allJournal[0].data.poster.alt, locale)}
+            width="900"
+            height="1600"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <div class="craft-split__text">
+        <p class="eyebrow" translate="no">{ui.home.craftEyebrow}</p>
+        <h2 class="h-section">{ui.home.craftTitle}</h2>
+        <p class="craft-split__p">{ui.home.craftBody1}</p>
+        <p class="craft-split__p">{ui.home.craftBody2}</p>
+
+        <dl class="spec-ledger">
+          {
+            ui.home.craftSpecs.map((row) => (
+              <div class="spec-ledger__row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="btn-row" style="margin-top: 28px;">
+          <a href={localePath(locale, 'custom-orders')} class="btn btn-secondary">
+            <span>{ui.nav.custom}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Brand Introduction & Dozy the Muse -->
+  <section class="section surface-ivory hairline-top">
+    <div class="wrap story-preview">
+      <div class="story-preview__text">
+        <p class="eyebrow" translate="no">{ui.home.storyEyebrow}</p>
+        <h2 class="h-section">{ui.home.storyTitle}</h2>
+        <p class="lead">{ui.home.storyBody}</p>
+        <div style="margin-top: 24px;">
+          <a href={localePath(locale, 'story')} class="link-editorial">
+            <span class="link-editorial__label">{ui.home.readOurStory}</span>
+            <span class="link-editorial__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="story-preview__media">
+        <div class="photo-frame photo-frame--4x5 story-preview__frame">
+          <img
+            src={withBase('/images/dozy/dozy-studio-yarn.webp')}
+            alt="Dozy, our British Longhair cat resting beside soft cotton yarn skeins and a wooden crochet hook"
+            width="1100"
+            height="1467"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Studio & Journal (9:16 Vertical Reels Magazine Section) -->
+  <section class="section surface-cream hairline-top">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" translate="no">{ui.home.journalEyebrow}</p>
+          <h2 class="h-section">{ui.home.journalTitle}</h2>
+          <p class="h-whisper">{ui.home.journalSub}</p>
+          <p class="lead">{ui.home.journalLead}</p>
+        </div>
+        <a href={localePath(locale, 'journal')} class="link-editorial">
+          <span class="link-editorial__label">{ui.home.viewAllJournal}</span>
+          <span class="link-editorial__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="reels-grid">
+        {
+          featuredJournal.map((entry) => {
+            const cat = JOURNAL_CATEGORIES.find((c) => c.id === entry.data.category);
+            const catLabel = cat ? tText(cat.label, locale) : entry.data.category;
+            return (
+              <article class="reel-card">
+                <ReelPlayer
+                  locale={locale}
+                  title={tText(entry.data.title, locale)}
+                  posterSrc={entry.data.poster.src}
+                  posterAlt={tText(entry.data.poster.alt, locale)}
+                  posterWidth={entry.data.poster.width}
+                  posterHeight={entry.data.poster.height}
+                  mp4Src={entry.data.video?.mp4}
+                  webmSrc={entry.data.video?.webm}
+                  durationSeconds={entry.data.video?.durationSeconds}
+                  externalUrl={entry.data.video?.externalUrl}
+                />
+                <div class="reel-card__body">
+                  <div class="reel-card__meta">
+                    <span>{catLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime={entry.data.publishedDate}>
+                      {formatEditorialDate(entry.data.publishedDate, locale)}
+                    </time>
+                  </div>
+                  <h3 class="h-card reel-card__title">
+                    <a href={localePath(locale, `journal/${entry.data.slug}`)}>
+                      {tText(entry.data.title, locale)}
+                    </a>
+                  </h3>
+                  <p class="reel-card__excerpt">{tText(entry.data.excerpt, locale)}</p>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Shopping & Channels Gateway -->
+  <section class="section surface-ivory hairline-top">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" translate="no">{ui.home.channelsEyebrow}</p>
+          <h2 class="h-section">{ui.home.channelsTitle}</h2>
+          <p class="lead">{ui.home.channelsLead}</p>
+        </div>
+        <a href={localePath(locale, 'shop')} class="link-editorial">
+          <span class="link-editorial__label">{ui.home.exploreChannels}</span>
+          <span class="link-editorial__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <ChannelDirectory locale={locale} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-block: 36px 64px;
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      padding-block: 56px 88px;
+    }
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .hero__grid {
+      grid-template-columns: 5.5fr 6.5fr;
+      gap: 56px;
+    }
+  }
+
+  .hero__lead {
+    margin-top: 22px;
+  }
+
+  .hero__actions {
+    margin-top: 32px;
+  }
+
+  .hero__fact {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-hairline);
+    max-width: 48ch;
+  }
+
+  .hero__fact-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-botanical);
+    margin-bottom: 4px;
+  }
+
+  .hero__fact-value {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .hero__photo {
+    border: 1px solid var(--border-hairline);
+    max-height: 760px;
+  }
+
+  /* 3-Column Product Gallery */
+  .product-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px 24px;
+  }
+
+  @media (min-width: 680px) {
+    .product-grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .product-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px 28px;
+    }
+  }
+
+  /* Craftsmanship Split */
+  .craft-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .craft-split {
+      grid-template-columns: 5fr 7fr;
+      gap: 72px;
+    }
+  }
+
+  .craft-split__frame {
+    border: 1px solid var(--border-hairline);
+    max-height: 680px;
+  }
+
+  .craft-split__p {
+    margin: 20px 0 0;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+
+  .spec-ledger {
+    margin: 32px 0 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .spec-ledger__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 560px) {
+    .spec-ledger__row {
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+    }
+  }
+
+  .spec-ledger__row dt {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .spec-ledger__row dd {
+    margin: 0;
+    color: var(--ink-primary);
+  }
+
+  /* Story Preview */
+  .story-preview {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .story-preview {
+      grid-template-columns: 6fr 6fr;
+      gap: 64px;
+    }
+  }
+
+  .story-preview__frame {
+    border: 1px solid var(--border-hairline);
+  }
+
+  /* 9:16 Vertical Reels Grid */
+  .reels-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px 24px;
+  }
+
+  @media (min-width: 680px) {
+    .reels-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .reels-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 44px 32px;
+    }
+  }
+
+  .reel-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reel-card__body {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .reel-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .reel-card__title a {
+    transition: color 150ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .reel-card__title a:hover {
+      color: var(--accent-botanical);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .reel-card__excerpt {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.68;
+    color: var(--ink-muted);
+  }
+</style>

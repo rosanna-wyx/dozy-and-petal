@@ -1,0 +1,280 @@
+---
+import { SITE_CONFIG, tText, type Locale } from '../config/site';
+import { getUI, LOCALE_LABELS } from '../i18n/ui';
+import { localePath, withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+  currentPath?: string;
+}
+
+const { locale, currentPath = '' } = Astro.props;
+const ui = getUI(locale);
+
+const navLinks = [
+  { label: ui.nav.home, href: localePath(locale, '') },
+  { label: ui.nav.collection, href: localePath(locale, 'collection') },
+  { label: ui.nav.story, href: localePath(locale, 'story') },
+  { label: ui.nav.journal, href: localePath(locale, 'journal') },
+  { label: ui.nav.custom, href: localePath(locale, 'custom-orders') },
+  { label: ui.nav.shop, href: localePath(locale, 'shop') },
+];
+
+const channels = Object.values(SITE_CONFIG.channels);
+const locales: Locale[] = ['ja', 'en', 'zh'];
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer surface-cream hairline-top">
+  <div class="wrap site-footer__inner">
+    <!-- Closing Editorial Signature -->
+    <div class="site-footer__signature">
+      <a href={localePath(locale, '')} class="footer-brand">
+        <img
+          src={withBase('/images/brand/logo-emblem.webp')}
+          alt="Dozy & Petal Emblem"
+          width="72"
+          height="72"
+          loading="lazy"
+          class="footer-brand__logo"
+        />
+        <div>
+          <span class="footer-brand__name" translate="no">Dozy &amp; Petal</span>
+          <span class="footer-brand__origin">{tText(SITE_CONFIG.location, locale)}</span>
+        </div>
+      </a>
+
+      <p class="footer-closing-jp">{ui.footer.closingJp}</p>
+      <p class="footer-closing-en" translate="no">{ui.footer.closingEn}</p>
+    </div>
+
+    <!-- Directory Columns -->
+    <div class="site-footer__columns">
+      <nav aria-label={ui.a11y.footerNav} class="footer-col">
+        <h2 class="footer-col__heading">{ui.footer.navHeading}</h2>
+        <ul class="footer-col__list">
+          {
+            navLinks.map((item) => (
+              <li>
+                <a href={item.href} class="footer-col__link">{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-col__heading">{ui.footer.channelsHeading}</h2>
+        <ul class="footer-col__list">
+          {
+            channels.map((ch) => (
+              <li class="footer-channel-item">
+                {ch.confirmedUrl && ch.url ? (
+                  <a
+                    href={ch.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="footer-col__link"
+                  >
+                    <span translate="no">{ch.name}</span>
+                    {ch.accountName && (
+                      <span class="footer-channel-account" translate="no">
+                        ({ch.accountName})
+                      </span>
+                    )}
+                  </a>
+                ) : (
+                  <a href={localePath(locale, 'shop')} class="footer-col__link">
+                    <span translate="no">{ch.name}</span>
+                    {ch.accountName ? (
+                      <span class="footer-channel-account" translate="no">
+                        — {ch.accountName}
+                      </span>
+                    ) : (
+                      <span class="footer-channel-account">{ui.footer.urlPendingShort}</span>
+                    )}
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-col__heading">{ui.footer.languageHeading}</h2>
+        <ul class="footer-col__list">
+          {
+            locales.map((targetLocale) => (
+              <li>
+                <a
+                  href={localePath(targetLocale, currentPath)}
+                  data-lang-switch={targetLocale}
+                  class="footer-col__link"
+                  aria-current={targetLocale === locale ? 'true' : undefined}
+                >
+                  {LOCALE_LABELS[targetLocale]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap site-footer__legal">
+    <p>{ui.footer.locationNote}</p>
+    <p translate="no">© {currentYear} Dozy &amp; Petal. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: 72px;
+    padding-bottom: 40px;
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  @media (min-width: 960px) {
+    .site-footer__inner {
+      grid-template-columns: 5fr 7fr;
+      gap: 64px;
+    }
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .footer-brand__logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-hairline);
+    background-color: var(--bg-ivory);
+  }
+
+  .footer-brand__name {
+    display: block;
+    font-family: var(--font-en-serif);
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .footer-brand__origin {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  .footer-closing-jp {
+    font-family: var(--font-jp-serif);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink-primary);
+    margin: 0;
+  }
+
+  .footer-closing-en {
+    font-family: var(--font-en-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    margin: 6px 0 0;
+  }
+
+  .site-footer__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  @media (min-width: 640px) {
+    .site-footer__columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .footer-col__heading {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    margin: 0 0 16px;
+  }
+
+  .footer-col__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer-col__link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    transition: color 150ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer-col__link:hover {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .footer-col__link[aria-current='true'] {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .footer-channel-account {
+    font-size: 0.8125rem;
+    color: var(--ink-subtle);
+  }
+
+  .site-footer__legal {
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .site-footer__legal p {
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__legal {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

@@ -1,0 +1,633 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChannelDirectory from './ChannelDirectory.astro';
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { getUI } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUI(locale);
+const f = ui.custom.fields;
+
+const instagramConfig = SITE_CONFIG.channels.instagram;
+const hasLiveInstagram = instagramConfig.confirmedUrl && Boolean(instagramConfig.url);
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.custom.title}
+  description={ui.custom.lead}
+  currentPath="custom-orders"
+>
+  <!-- Editorial Header & Lead Time Notice -->
+  <section class="section surface-ivory">
+    <div class="wrap">
+      <header class="custom-intro">
+        <p class="eyebrow" translate="no">{ui.custom.eyebrow}</p>
+        <h1 class="h-hero">{ui.custom.title}</h1>
+        <p class="lead">{ui.custom.lead}</p>
+      </header>
+
+      <div class="lead-time-banner" role="note">
+        <div class="lead-time-banner__title">
+          <span class="status-dot status-dot--rose" aria-hidden="true"></span>
+          <strong>{ui.custom.leadTimeTitle}</strong>
+        </div>
+        <p>{ui.custom.leadTimeBody}</p>
+      </div>
+
+      <!-- 6 Customization Dimensions -->
+      <div class="possibilities-section">
+        <h2 class="h-section" style="margin-bottom: 32px;">
+          {ui.custom.possibilitiesHeading}
+        </h2>
+        <div class="possibilities-grid">
+          {
+            ui.custom.possibilities.map((item, idx) => (
+              <div class="possibility-item">
+                <span class="possibility-item__num" translate="no">
+                  0{idx + 1}
+                </span>
+                <h3 class="h-card">{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Static-Safe Custom Order Inquiry Composer -->
+  <section class="section surface-cream hairline-top" id="inquiry-composer">
+    <div class="wrap composer-layout">
+      <div class="composer-form-col">
+        <h2 class="h-section">{ui.custom.formHeading}</h2>
+        <p class="composer-intro">{ui.custom.formIntro}</p>
+
+        <form id="custom-inquiry-form" class="inquiry-form" novalidate data-locale={locale}>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inq-name" class="field__label">
+                {f.name} <span class="req-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="inq-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder={f.namePlaceholder}
+                class="field__input"
+                aria-describedby="err-name"
+              />
+              <p id="err-name" class="field__error" hidden>{ui.custom.validation.nameRequired}</p>
+            </div>
+
+            <div class="field">
+              <label for="inq-email" class="field__label">{f.email}</label>
+              <input
+                id="inq-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                spellcheck="false"
+                placeholder={f.emailPlaceholder}
+                class="field__input"
+              />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inq-occasion" class="field__label">{f.occasion}</label>
+              <select id="inq-occasion" name="occasion" class="field__select">
+                {f.occasionOptions.map((opt) => <option value={opt}>{opt}</option>)}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="inq-size" class="field__label">{f.size}</label>
+              <select id="inq-size" name="size" class="field__select">
+                {f.sizeOptions.map((opt) => <option value={opt}>{opt}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inq-flowers" class="field__label">
+              {f.flowers} <span class="req-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="inq-flowers"
+              name="flowers"
+              type="text"
+              autocomplete="off"
+              required
+              placeholder={f.flowersPlaceholder}
+              class="field__input"
+              aria-describedby="err-flowers"
+            />
+            <p id="err-flowers" class="field__error" hidden>
+              {ui.custom.validation.flowersRequired}
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="inq-colors" class="field__label">{f.colors}</label>
+            <input
+              id="inq-colors"
+              name="colors"
+              type="text"
+              autocomplete="off"
+              placeholder={f.colorsPlaceholder}
+              class="field__input"
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inq-budget" class="field__label">{f.budget}</label>
+              <input
+                id="inq-budget"
+                name="budget"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="500"
+                autocomplete="off"
+                placeholder={f.budgetPlaceholder}
+                class="field__input"
+              />
+            </div>
+
+            <div class="field">
+              <label for="inq-delivery" class="field__label">{f.deliveryDate}</label>
+              <input
+                id="inq-delivery"
+                name="deliveryDate"
+                type="text"
+                autocomplete="off"
+                placeholder={f.deliveryDatePlaceholder}
+                class="field__input"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inq-notes" class="field__label">{f.notes}</label>
+            <textarea
+              id="inq-notes"
+              name="notes"
+              rows="4"
+              placeholder={f.notesPlaceholder}
+              class="field__textarea"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="generate-inquiry-btn">
+              {ui.custom.generateBtn}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Generated Formatted Output Panel -->
+      <div class="composer-preview-col">
+        <div class="preview-sheet" id="inquiry-preview-panel">
+          <h3 class="preview-sheet__title">{ui.custom.previewTitle}</h3>
+          <textarea
+            id="generated-message-output"
+            class="preview-sheet__output"
+            rows="16"
+            readonly
+            aria-label={ui.custom.previewTitle}></textarea>
+
+          <div class="btn-row" style="margin-top: 16px;">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="copy-inquiry-btn"
+              data-copied-text={ui.custom.copiedFeedback}
+            >
+              {ui.custom.copyBtn}
+            </button>
+
+            {
+              hasLiveInstagram && instagramConfig.url && (
+                <a
+                  href={instagramConfig.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  Instagram DM ↗
+                </a>
+              )
+            }
+          </div>
+
+          <p
+            id="copy-status-msg"
+            class="copy-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Contact & Marketplace Channels -->
+  <section class="section surface-ivory hairline-top">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section">{ui.custom.nextStepHeading}</h2>
+        <p class="lead">{ui.custom.nextStepNote}</p>
+      </div>
+      <ChannelDirectory locale={locale} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('custom-inquiry-form') as HTMLFormElement | null;
+  const output = document.getElementById('generated-message-output') as HTMLTextAreaElement | null;
+  const copyBtn = document.getElementById('copy-inquiry-btn') as HTMLButtonElement | null;
+  const copyStatus = document.getElementById('copy-status-msg') as HTMLElement | null;
+
+  const nameInput = document.getElementById('inq-name') as HTMLInputElement | null;
+  const emailInput = document.getElementById('inq-email') as HTMLInputElement | null;
+  const occasionInput = document.getElementById('inq-occasion') as HTMLSelectElement | null;
+  const sizeInput = document.getElementById('inq-size') as HTMLSelectElement | null;
+  const flowersInput = document.getElementById('inq-flowers') as HTMLInputElement | null;
+  const colorsInput = document.getElementById('inq-colors') as HTMLInputElement | null;
+  const budgetInput = document.getElementById('inq-budget') as HTMLInputElement | null;
+  const deliveryInput = document.getElementById('inq-delivery') as HTMLInputElement | null;
+  const notesInput = document.getElementById('inq-notes') as HTMLTextAreaElement | null;
+
+  // Pre-fill flower reference if navigated from a product detail page (`?piece=...`)
+  const pieceParam = new URLSearchParams(window.location.search).get('piece');
+  if (pieceParam && flowersInput && !flowersInput.value) {
+    flowersInput.value = pieceParam;
+  }
+
+  function formatBudget(raw: string, locale: string): string {
+    if (!raw.trim()) return locale === 'ja' ? '未定・相談希望' : locale === 'zh' ? '待沟通' : 'Flexible / TBD';
+    const num = Number(raw);
+    if (!Number.isFinite(num) || num <= 0) return raw;
+    const intlLoc = locale === 'ja' ? 'ja-JP' : locale === 'zh' ? 'zh-CN' : 'en-JP';
+    return new Intl.NumberFormat(intlLoc, {
+      style: 'currency',
+      currency: 'JPY',
+      maximumFractionDigits: 0,
+    }).format(num);
+  }
+
+  function buildMessage(): string {
+    const locale = form?.dataset.locale || 'ja';
+    const name = nameInput?.value.trim() || '—';
+    const email = emailInput?.value.trim() || '';
+    const occasion = occasionInput?.value || '—';
+    const size = sizeInput?.value || '—';
+    const flowers = flowersInput?.value.trim() || '—';
+    const colors = colorsInput?.value.trim() || (locale === 'ja' ? 'おまかせ・相談' : locale === 'zh' ? '希望听取建议' : 'Open to suggestion');
+    const budget = formatBudget(budgetInput?.value || '', locale);
+    const delivery = deliveryInput?.value.trim() || (locale === 'ja' ? '相談して決定（約1ヶ月目安）' : locale === 'zh' ? '待沟通（约1个月工期）' : 'Flexible (~1 month lead time)');
+    const notes = notesInput?.value.trim() || (locale === 'ja' ? '特になし' : locale === 'zh' ? '无' : 'None');
+
+    if (locale === 'en') {
+      return [
+        'Hello Dozy & Petal,',
+        'I would like to inquire about a custom crochet floral arrangement:',
+        '',
+        `• Name: ${name}`,
+        email ? `• Email: ${email}` : null,
+        `• Occasion: ${occasion}`,
+        `• Preferred Flowers: ${flowers}`,
+        `• Preferred Colors: ${colors}`,
+        `• Desired Size: ${size}`,
+        `• Estimated Budget (JPY): ${budget}`,
+        `• Desired Delivery Timeframe: ${delivery}`,
+        `• Additional Notes: ${notes}`,
+        '',
+        'Thank you very much!',
+      ]
+        .filter((line) => line !== null)
+        .join('\n');
+    }
+
+    if (locale === 'zh') {
+      return [
+        'Dozy & Petal 您好，',
+        '我想咨询手工钩织花艺的专属定制，需求信息如下：',
+        '',
+        `・称呼：${name}`,
+        email ? `・电子邮箱：${email}` : null,
+        `・赠礼场合 / 用途：${occasion}`,
+        `・期望花材：${flowers}`,
+        `・偏好色系：${colors}`,
+        `・期望尺寸：${size}`,
+        `・预算范围（JPY）：${budget}`,
+        `・期望收货时间：${delivery}`,
+        `・补充需求 / 寄语：${notes}`,
+        '',
+        '期待您的回复，谢谢！',
+      ]
+        .filter((line) => line !== null)
+        .join('\n');
+    }
+
+    return [
+      'Dozy & Petal 様',
+      'はじめまして。オーダーメイドのお花について相談させていただきたくご連絡いたしました。',
+      '',
+      `・お名前：${name}`,
+      email ? `・メールアドレス：${email}` : null,
+      `・ご用途：${occasion}`,
+      `・ご希望のお花：${flowers}`,
+      `・ご希望の色合い：${colors}`,
+      `・ご希望のサイズ感：${size}`,
+      `・ご予算の目安：${budget}`,
+      `・ご希望のお届け時期：${delivery}`,
+      `・その他のご要望：${notes}`,
+      '',
+      'どうぞよろしくお願いいたします。',
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
+  }
+
+  // Seed initial readable template
+  if (output) {
+    output.value = buildMessage();
+  }
+
+  function validateForm(): boolean {
+    let firstInvalid: HTMLElement | null = null;
+
+    const errName = document.getElementById('err-name');
+    if (nameInput) {
+      const missingName = !nameInput.value.trim();
+      nameInput.setAttribute('aria-invalid', String(missingName));
+      if (errName) errName.hidden = !missingName;
+      if (missingName && !firstInvalid) firstInvalid = nameInput;
+    }
+
+    const errFlowers = document.getElementById('err-flowers');
+    if (flowersInput) {
+      const missingFlowers = !flowersInput.value.trim();
+      flowersInput.setAttribute('aria-invalid', String(missingFlowers));
+      if (errFlowers) errFlowers.hidden = !missingFlowers;
+      if (missingFlowers && !firstInvalid) firstInvalid = flowersInput;
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+    return true;
+  }
+
+  form?.addEventListener('input', () => {
+    if (output) output.value = buildMessage();
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    if (output) {
+      output.value = buildMessage();
+      output.focus();
+      output.select();
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!output) return;
+    if (!validateForm()) return;
+    output.value = buildMessage();
+
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch {
+      output.select();
+      document.execCommand('copy');
+    }
+
+    if (copyStatus) {
+      copyStatus.textContent = copyBtn.getAttribute('data-copied-text') || 'Copied';
+    }
+  });
+</script>
+
+<style>
+  .custom-intro {
+    max-width: 68ch;
+    margin-bottom: 32px;
+  }
+
+  .lead-time-banner {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-hairline);
+    border-left: 3px solid var(--accent-rose-ink);
+    padding: 20px 24px;
+    margin-bottom: 56px;
+    max-width: 78ch;
+  }
+
+  .lead-time-banner__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    color: var(--ink-primary);
+    margin-bottom: 6px;
+  }
+
+  .lead-time-banner p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink-muted);
+  }
+
+  .possibilities-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 640px) {
+    .possibilities-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .possibilities-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .possibility-item {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .possibility-item__num {
+    font-family: var(--font-en-serif);
+    font-size: 0.95rem;
+    color: var(--ink-subtle);
+  }
+
+  .possibility-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+  }
+
+  /* Composer Form & Live Preview */
+  .composer-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .composer-layout {
+      grid-template-columns: 7fr 5fr;
+      gap: 56px;
+    }
+  }
+
+  .composer-intro {
+    margin: 14px 0 32px;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: var(--ink-muted);
+    max-width: 62ch;
+  }
+
+  .inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .form-row-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .req-mark {
+    color: var(--accent-rose-ink);
+  }
+
+  .field__input,
+  .field__select,
+  .field__textarea {
+    width: 100%;
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 1rem; /* 16px prevents iOS automatic zoom */
+    padding: 11px 14px;
+    transition: border-color 140ms var(--ease-ui);
+  }
+
+  .field__input,
+  .field__select {
+    min-height: 48px;
+  }
+
+  .field__textarea {
+    line-height: 1.65;
+    resize: vertical;
+  }
+
+  .field__input:focus,
+  .field__select:focus,
+  .field__textarea:focus {
+    border-color: var(--accent-botanical);
+  }
+
+  .field__input[aria-invalid='true'] {
+    border-color: var(--accent-rose-ink);
+  }
+
+  .field__error {
+    margin: 2px 0 0;
+    font-size: 0.8125rem;
+    color: var(--accent-rose-ink);
+    font-weight: 500;
+  }
+
+  .preview-sheet {
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+    padding: 28px 24px;
+  }
+
+  @media (min-width: 1024px) {
+    .preview-sheet {
+      position: sticky;
+      top: calc(var(--header-h) + 28px);
+    }
+  }
+
+  .preview-sheet__title {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+
+  .preview-sheet__output {
+    width: 100%;
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    resize: vertical;
+  }
+
+  .copy-status {
+    margin: 12px 0 0;
+    min-height: 1.4em;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--accent-botanical);
+  }
+</style>

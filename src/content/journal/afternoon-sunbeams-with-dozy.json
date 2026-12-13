@@ -1,0 +1,47 @@
+{
+  "slug": "afternoon-sunbeams-with-dozy",
+  "order": 2,
+  "featured": true,
+  "publishedDate": "2026-11-26",
+  "category": "life-with-dozy",
+  "title": {
+    "ja": "陽だまりのDozyと、編みかごの午後",
+    "en": "Afternoon Sunbeams with Dozy Beside the Flower Basket",
+    "zh": "午后暖阳里，在花篮旁安睡的猫咪 Dozy"
+  },
+  "excerpt": {
+    "ja": "アトリエの床に落ちる午後の光。ブリティッシュロングヘアのDozyが、編み上がったばかりの花かごの隣でまどろむ時間。",
+    "en": "Quiet afternoon hours in the Tokyo apartment studio as Dozy curls up beside a finished wicker basket of crochet blooms.",
+    "zh": "阳光斜洒在工作室亚麻地毯上，英国长毛猫 Dozy 蜷在刚完工的手钩花篮旁安静打盹。"
+  },
+  "body": [
+    {
+      "ja": "ブランド名の由来でもあるDozyは、毛糸の柔らかな気配が大好きです。制作が始まると、いつも少し離れた日当たりの良い場所を見つけて静かに眠りはじめます。",
+      "en": "Dozy, our British Longhair cat and the studio's namesake, has a gift for finding the warmest patch of afternoon light just steps away from the yarn basket.",
+      "zh": "作为品牌灵感缪斯的英国长毛猫 Dozy，总是对柔软纱线的气息情有独钟。每当工作台开始忙碌，它便会寻一处洒满阳光的角落安心入眠。"
+    },
+    {
+      "ja": "忙しない日々のなかでも、花を飾り、お茶を淹れ、猫の寝息に耳を傾けるような穏やかな空気感を、手編みのお花と一緒にお届けできたらと思っています。",
+      "en": "We hope every bouquet carries a trace of that peaceful domestic stillness—an invitation to pause, breathe, and enjoy something made slowly by hand.",
+      "zh": "在步履匆匆的日常里，我们希望每一束手钩花都能带去这份如猫咪午睡般松弛平和的居家气息。"
+    }
+  ],
+  "poster": {
+    "src": "/images/dozy/dozy-afternoon-nap.webp",
+    "width": 900,
+    "height": 1600,
+    "alt": {
+      "ja": "手編みの花が入ったバスケットの隣で陽だまりのなか眠るブリティッシュロングヘアの猫Dozy",
+      "en": "Fluffy cream British Longhair cat sleeping in afternoon sunlight beside a woven basket of crochet flowers",
+      "zh": "在午后阳光下蜷睡于手钩花篮旁的奶油色英国长毛猫 Dozy"
+    },
+    "isDemoStandIn": true
+  },
+  "video": {
+    "mp4": "/videos/reel-life-with-dozy.mp4",
+    "webm": "/videos/reel-life-with-dozy.webm",
+    "durationSeconds": 6,
+    "aspectRatio": "9:16",
+    "externalUrl": null
+  }
+}

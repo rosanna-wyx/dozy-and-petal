@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { type Locale } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { localePath, withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUI(locale);
+const introParagraphs = ui.story.introQuote.split('\n\n');
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.story.title}
+  description={introParagraphs[0]}
+  currentPath="story"
+  ogImage="/images/dozy/dozy-studio-yarn.webp"
+>
+  <!-- Editorial Opening Manifesto -->
+  <section class="section surface-ivory">
+    <div class="wrap story-opening">
+      <div class="story-opening__header">
+        <p class="eyebrow" translate="no">{ui.story.eyebrow}</p>
+        <h1 class="h-hero">{ui.story.title}</h1>
+      </div>
+
+      <div class="story-opening__lead-grid">
+        <div class="story-opening__emblem-wrap">
+          <img
+            src={withBase('/images/brand/logo-emblem.webp')}
+            alt="Dozy & Petal — Handmade Crochet Flowers official emblem illustrating Dozy the British Longhair cat and crochet blooms"
+            width="360"
+            height="360"
+            class="story-opening__emblem"
+          />
+        </div>
+
+        <div class="story-opening__prose">
+          {introParagraphs.map((para) => <p class="story-quote-p">{para}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 1: Dozy & Tokyo Studio -->
+  <section class="section surface-cream hairline-top">
+    <div class="wrap story-chapter">
+      <div class="story-chapter__media">
+        <div class="photo-frame photo-frame--4x5 story-frame">
+          <img
+            src={withBase('/images/dozy/dozy-studio-yarn.webp')}
+            alt="Dozy, a cream British Longhair cat resting peacefully beside pastel cotton yarn skeins on a sunlit wooden table"
+            width="1100"
+            height="1467"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <div class="story-chapter__text">
+        <p class="eyebrow" translate="no">{ui.story.chapter1Eyebrow}</p>
+        <h2 class="h-section">{ui.story.chapter1Title}</h2>
+        <p>{ui.story.chapter1Body1}</p>
+        <p>{ui.story.chapter1Body2}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2: Craftsmanship & Flowers That Never Fade -->
+  <section class="section surface-ivory hairline-top">
+    <div class="wrap story-chapter story-chapter--reverse">
+      <div class="story-chapter__text">
+        <p class="eyebrow" translate="no">{ui.story.chapter2Eyebrow}</p>
+        <h2 class="h-section">{ui.story.chapter2Title}</h2>
+        <p>{ui.story.chapter2Body1}</p>
+        <p>{ui.story.chapter2Body2}</p>
+      </div>
+
+      <div class="story-chapter__media">
+        <div class="photo-frame photo-frame--4x5 story-frame">
+          <img
+            src={withBase('/images/brand/hero-bouquet.webp')}
+            alt="Signature 45 cm handmade crochet rose and peony bouquet wrapped in natural linen paper"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 3: Slow & Sincere Closing Band -->
+  <section class="section surface-dark">
+    <div class="wrap story-closing">
+      <p class="eyebrow" translate="no">{ui.story.chapter3Eyebrow}</p>
+      <h2 class="h-section story-closing__title">{ui.story.chapter3Title}</h2>
+      <p class="lead story-closing__body">{ui.story.chapter3Body}</p>
+
+      <div class="btn-row" style="margin-top: 36px;">
+        <a href={localePath(locale, 'collection')} class="btn btn-on-dark">
+          <span>{ui.story.ctaCollection}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={localePath(locale, 'custom-orders')}
+          class="btn"
+          style="border-color: rgba(250,248,243,0.45); color: var(--on-dark);"
+        >
+          <span>{ui.story.ctaCustom}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .story-opening__header {
+    max-width: 68ch;
+    margin-bottom: 48px;
+  }
+
+  .story-opening__lead-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: center;
+    padding-top: 36px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  @media (min-width: 860px) {
+    .story-opening__lead-grid {
+      grid-template-columns: 4fr 8fr;
+      gap: 64px;
+    }
+  }
+
+  .story-opening__emblem-wrap {
+    display: flex;
+    justify-content: center;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-hairline);
+    padding: 32px;
+  }
+
+  .story-opening__emblem {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .story-quote-p {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.5vw, 1.32rem);
+    line-height: 1.95;
+    color: var(--ink-primary);
+    margin: 0 0 22px;
+    max-width: 54ch;
+  }
+
+  .story-quote-p:last-child {
+    margin-bottom: 0;
+  }
+
+  .story-chapter {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .story-chapter {
+      grid-template-columns: 5.5fr 6.5fr;
+      gap: 72px;
+    }
+
+    .story-chapter--reverse {
+      grid-template-columns: 6.5fr 5.5fr;
+    }
+  }
+
+  .story-frame {
+    border: 1px solid var(--border-hairline);
+  }
+
+  .story-chapter__text p:not(.eyebrow) {
+    margin: 20px 0 0;
+    font-size: 1rem;
+    line-height: 1.88;
+    color: var(--ink-muted);
+    max-width: 58ch;
+  }
+
+  .story-closing {
+    max-width: 68ch;
+  }
+
+  .story-closing__title {
+    color: var(--on-dark);
+  }
+
+  .story-closing__body {
+    max-width: 60ch;
+  }
+</style>

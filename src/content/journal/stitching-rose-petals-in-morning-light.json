@@ -1,0 +1,47 @@
+{
+  "slug": "stitching-rose-petals-in-morning-light",
+  "order": 1,
+  "featured": true,
+  "publishedDate": "2026-11-18",
+  "category": "crochet-process",
+  "title": {
+    "ja": "朝の光と、ひと目ずつ編むローズの花びら",
+    "en": "Morning Light & Crocheting Rose Petals Stitch by Stitch",
+    "zh": "晨光之中，逐针钩织玫瑰花瓣的指尖时刻"
+  },
+  "excerpt": {
+    "ja": "木製のかぎ針でコットン糸をすくい、花びらの縁に自然な丸みを持たせていく制作のひととき。",
+    "en": "Shaping dusty-rose cotton petals with a wooden crochet hook so every edge curls naturally like a real garden rose.",
+    "zh": "以木质钩针轻挑灰粉棉线，在收针与加针之间赋予花瓣边缘自然舒展的微卷弧度。"
+  },
+  "body": [
+    {
+      "ja": "大きなローズを一輪仕立てるときは、内側の小さな花びらから外側のゆるやかに開く花びらまで、サイズを変えながら十数枚のパーツを別々に編み上げます。",
+      "en": "When constructing a full garden rose, more than a dozen individual petals are crocheted separately—graduating from tight inner buds to wide outer petals that catch the light.",
+      "zh": "钩织一朵饱满的花园玫瑰时，需要从内层含苞的小花瓣到外层舒展的大花瓣逐一分片钩织，往往一朵主花便由十余片花瓣组成。"
+    },
+    {
+      "ja": "糸の引き具合をほんの少し調整するだけで、花びらの表情が柔らかく変わります。静かな朝の部屋でかぎ針を動かすリズムは、Dozy & Petalのものづくりの原点です。",
+      "en": "Even the slightest shift in yarn tension changes how a petal curves. That unhurried morning rhythm at the worktable sits at the heart of every bouquet we make.",
+      "zh": "指尖控线力度的微妙变化，都会让花瓣呈现出截然不同的柔和神态。在安静的东京清晨不疾不徐地运针，正是 Dozy & Petal 珍视的造物节律。"
+    }
+  ],
+  "poster": {
+    "src": "/images/studio/process-crocheting-petal.webp",
+    "width": 900,
+    "height": 1600,
+    "alt": {
+      "ja": "リネンの作業台の上で木製のかぎ針を使い、くすみピンクの花びらを編む手元",
+      "en": "Artisan hands holding a wooden crochet hook shaping a dusty-rose cotton flower petal on a linen worktable",
+      "zh": "亚麻工作台上持木质钩针钩织灰粉色棉线花瓣的手部特写"
+    },
+    "isDemoStandIn": true
+  },
+  "video": {
+    "mp4": "/videos/reel-crochet-process.mp4",
+    "webm": "/videos/reel-crochet-process.webm",
+    "durationSeconds": 6,
+    "aspectRatio": "9:16",
+    "externalUrl": null
+  }
+}

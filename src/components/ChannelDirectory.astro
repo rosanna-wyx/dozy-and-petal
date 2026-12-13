@@ -1,0 +1,167 @@
+---
+import { SITE_CONFIG, tText, type Locale } from '../config/site';
+import { getUI } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  productOverrides?: {
+    minne?: string | null;
+    creema?: string | null;
+    instagram?: string | null;
+  };
+}
+
+const { locale, productOverrides } = Astro.props;
+const ui = getUI(locale);
+
+const channels = (['instagram', 'minne', 'creema'] as const).map((key) => {
+  const base = SITE_CONFIG.channels[key];
+  const overrideUrl = productOverrides?.[key] || null;
+  const effectiveUrl = overrideUrl || (base.confirmedUrl ? base.url : null);
+  return {
+    ...base,
+    effectiveUrl,
+    isLive: Boolean(effectiveUrl),
+  };
+});
+---
+
+<div class="channel-list">
+  {
+    channels.map((ch) => (
+      <article class="channel-card">
+        <div class="channel-card__header">
+          <div>
+            <h3 class="channel-card__name" translate="no">{ch.name}</h3>
+            <p class="channel-card__role">{tText(ch.roleLabel, locale)}</p>
+          </div>
+          {ch.accountName && (
+            <div class="channel-card__account">
+              <span class="channel-card__account-label">{ui.shop.accountLabel}:</span>
+              <code class="channel-card__account-code" translate="no">{ch.accountName}</code>
+            </div>
+          )}
+        </div>
+
+        <p class="channel-card__note">{tText(ch.note, locale)}</p>
+
+        <div class="channel-card__action">
+          {ch.isLive && ch.effectiveUrl ? (
+            <a
+              href={ch.effectiveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <span>{ui.shop.openChannel}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span class="channel-card__pending" role="status">
+              <span class="status-dot status-dot--rose" aria-hidden="true"></span>
+              <span>{ui.shop.channelPending}</span>
+            </span>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .channel-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 900px) {
+    .channel-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  .channel-card {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-hairline);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .channel-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .channel-card__name {
+    font-family: var(--font-en-serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .channel-card__role {
+    margin: 4px 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .channel-card__account {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+
+  .channel-card__account-label {
+    color: var(--ink-muted);
+  }
+
+  .channel-card__account-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.84rem;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    color: var(--ink-primary);
+  }
+
+  .channel-card__note {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  .channel-card__action {
+    padding-top: 4px;
+  }
+
+  .channel-card__pending {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  .channel-card__pending .status-dot {
+    margin-top: 6px;
+  }
+</style>

@@ -1,0 +1,63 @@
+{
+  "slug": "tulip-and-chamomile-single-stems",
+  "order": 2,
+  "featured": true,
+  "category": "single-flowers",
+  "name": {
+    "ja": "一輪のチューリップ＆カモミール",
+    "en": "Single-Stem Crochet Tulip & Chamomile",
+    "zh": "单支手钩郁金香与洋甘菊"
+  },
+  "subtitle": {
+    "ja": "小さな花器やデスクまわりにそっと寄り添う、一輪仕立ての手編みフラワー",
+    "en": "Individual hand-crocheted stems styled effortlessly in a ceramic bud vase",
+    "zh": "适合单支花器与书桌角落的轻盈手钩花枝"
+  },
+  "description": {
+    "ja": "ふっくらとした花びらのチューリップと、可憐なカモミールを一輪ずつ仕立てたシリーズです。お気に入りの小さな一輪挿しにそのまま飾ったり、数本を組み合わせてミニブーケにしたりと、日常のさりげない空間に温もりを添えます。茎にはワイヤーを編み込んでいるため、花器の高さに合わせて自然な向きに整えていただけます。",
+    "en": "Individual crochet flower stems designed for quiet everyday corners—a softly cupped dusty-rose tulip paired with delicate ivory chamomile. Each stem encloses a flexible floral core so you can adjust its natural poise inside your favorite ceramic bud vase or combine several stems into a personal arrangement.",
+    "zh": "花瓣饱满柔和的手钩郁金香与小巧灵动的洋甘菊单支系列。既可单独插于心爱的陶瓷小花器中点缀书桌窗台，亦可自由挑选多支组合成迷你花束。花茎内置柔韧花艺铁丝，可根据花器高度自然微调花朵朝向。"
+  },
+  "images": [
+    {
+      "src": "/images/products/single-tulip-chamomile.webp",
+      "width": 1000,
+      "height": 1334,
+      "alt": {
+        "ja": "陶器の小さな花器に飾られた手編みのチューリップとカモミールの一輪挿し",
+        "en": "Dusty rose crochet tulip and ivory chamomile single stems in a matte ceramic bud vase",
+        "zh": "插在哑光陶瓷小花瓶中的灰粉色手钩郁金香与象牙白洋甘菊单支"
+      },
+      "isDemoStandIn": true
+    },
+    {
+      "src": "/images/studio/yarn-palette-morning.webp",
+      "width": 900,
+      "height": 1600,
+      "alt": {
+        "ja": "朝の光に並ぶコットン毛糸と編みかけの花びらパーツ",
+        "en": "Morning yarn palette in ivory, dusty rose, and muted sage beside hand-crocheted flower petals",
+        "zh": "晨光中排列的象牙白、灰粉与鼠尾草绿棉线及钩织花瓣"
+      },
+      "isDemoStandIn": true
+    }
+  ],
+  "video": null,
+  "dimensions": null,
+  "craftingHours": null,
+  "materials": null,
+  "priceJpy": null,
+  "priceNote": null,
+  "availability": "ready-made",
+  "confirmedInventory": false,
+  "customizationInfo": {
+    "ja": "1本単位でのお迎えや、お好きな色・本数での束ね直しのご相談も承っております。",
+    "en": "Available individually as ready-made stems, or bundled in custom stem counts and colors upon request.",
+    "zh": "支持单支选购，亦可根据您的喜好定制特定色系与支数搭配。"
+  },
+  "purchaseLinks": {
+    "minne": null,
+    "creema": null,
+    "instagram": null
+  }
+}

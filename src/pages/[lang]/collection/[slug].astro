@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import ProductDetailPage from '../../../components/ProductDetailPage.astro';
+import type { Locale } from '../../../config/site';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  const langs: Locale[] = ['en', 'zh'];
+  return langs.flatMap((lang) =>
+    products.map((product) => ({
+      params: { lang, slug: product.data.slug },
+      props: { product, locale: lang },
+    }))
+  );
+}
+
+const { product, locale } = Astro.props;
+---
+
+<ProductDetailPage product={product} locale={locale} />

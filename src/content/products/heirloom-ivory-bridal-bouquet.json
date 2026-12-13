@@ -1,0 +1,60 @@
+{
+  "slug": "heirloom-ivory-bridal-bouquet",
+  "order": 4,
+  "featured": true,
+  "category": "bridal",
+  "name": {
+    "ja": "エアルーム・アイボリーブライダルブーケ",
+    "en": "Heirloom Ivory & Blush Bridal Bouquet",
+    "zh": "传世象牙白与浅粉新娘婚礼手捧花"
+  },
+  "subtitle": {
+    "ja": "前撮りから挙式当日、そしてその先の暮らしまで寄り添うウェディングブーケ",
+    "en": "Bespoke hand-crocheted wedding bouquet designed to be cherished long after the ceremony",
+    "zh": "从婚纱旅拍、婚礼仪式到新居珍藏皆可相伴的手钩新娘捧花"
+  },
+  "description": {
+    "ja": "繊細なアイボリーとパールクリーム、淡いブラッシュトーンの糸で編み上げたウェディングブーケです。ガーデンローズと幸せを呼ぶスズランを重ね、ドレスのシルエットを引き立てる上品な佇まいに仕上げました。海外・遠方でのロケーションフォトにも持ち運びやすく、挙式後も思い出のインテリアとして永く飾っていただけます。",
+    "en": "Crocheted in luminous shades of warm ivory, pearl cream, and whisper-soft blush, this bridal bouquet pairs full garden roses with delicate lily-of-the-valley bells. Lightweight and resilient for destination pre-wedding photography, it transitions gracefully from ceremony aisle to an enduring keepsake in your home.",
+    "zh": "以温润的象牙白、珍珠奶油色与微醺浅粉纱线细密钩织而成，层叠的花园玫瑰与寓意幸福的铃兰相互映衬，优雅衬托婚纱线条。轻盈耐携，不仅适合旅拍与婚礼现场，仪式落幕后亦无需制成干花，可直接作为永恒纪念珍藏于新居。"
+  },
+  "images": [
+    {
+      "src": "/images/products/bridal-heirloom.webp",
+      "width": 1000,
+      "height": 1334,
+      "alt": {
+        "ja": "リネンの上に置かれたアイボリーと淡いピンクの手編みウェディングブーケ",
+        "en": "Heirloom ivory and pale blush handmade crochet bridal bouquet with lily-of-the-valley and ribbon",
+        "zh": "置于亚麻布上的象牙白与淡粉色手工钩织新娘婚礼手捧花"
+      },
+      "isDemoStandIn": true
+    }
+  ],
+  "video": null,
+  "dimensions": {
+    "ja": "ご希望のドレス・身長に合わせてお仕立て（目安 約 35–45 cm）",
+    "en": "Proportionally tailored to your gown (typically approx. 35–45 cm)",
+    "zh": "可根据礼服款式与身高比例量身定制（参考约 35–45 cm）"
+  },
+  "craftingHours": {
+    "ja": "受注制作（お届けまで約1ヶ月）",
+    "en": "Made to order (approx. 1 month lead time)",
+    "zh": "专属预约定制（工期约 1 个月）"
+  },
+  "materials": null,
+  "priceJpy": null,
+  "priceNote": null,
+  "availability": "custom-order",
+  "confirmedInventory": false,
+  "customizationInfo": {
+    "ja": "ドレスのお写真や会場の雰囲気に合わせて、花材・リボン・ブートニアの有無を個別にご相談いただけます。挙式・撮影日の1ヶ月以上前を目安にお問い合わせください。",
+    "en": "Tailored to your gown silhouette, ribbon preference, and optional matching boutonniere. Please inquire at least one month prior to your photography or ceremony date.",
+    "zh": "可根据婚纱照片与婚礼场地氛围定制花材配比、丝带材质及配套新郎胸花。建议至少提前 1 个月以上私信预约。"
+  },
+  "purchaseLinks": {
+    "minne": null,
+    "creema": null,
+    "instagram": null
+  }
+}

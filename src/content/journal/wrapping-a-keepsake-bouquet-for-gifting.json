@@ -1,0 +1,47 @@
+{
+  "slug": "wrapping-a-keepsake-bouquet-for-gifting",
+  "order": 4,
+  "featured": false,
+  "publishedDate": "2026-12-09",
+  "category": "gift-ideas",
+  "title": {
+    "ja": "開ける瞬間まで心地よく。リネン紙とリボンの花束包み",
+    "en": "Wrapping a Keepsake Bouquet in Textured Paper & Cotton Ribbon",
+    "zh": "拆礼瞬间的温柔仪式感：肌理纸与棉质丝带花束包装"
+  },
+  "excerpt": {
+    "ja": "40〜50cmの花束をふんわりと包み込み、リボンを結んで送り出すまでのギフトラッピング風景。",
+    "en": "Draping unbleached paper and tying a soft blush cotton ribbon around a finished 45 cm bouquet before sending it off.",
+    "zh": "以自然肌理包装纸轻拢 45 cm 手钩花束，系上柔和浅粉棉质丝带的出货前记录。"
+  },
+  "body": [
+    {
+      "ja": "花びらが潰れないよう空気を含ませながら紙を重ね、最後にやわらかなリボンを結びます。箱を開けた瞬間、手仕事の温もりがそのまま伝わるよう心がけています。",
+      "en": "Each bouquet is wrapped with generous folds of textured paper to protect the three-dimensional petals in transit, finished with a tactile cotton ribbon.",
+      "zh": "包装时需顺应花茎的立体层次留出呼吸空间，避免挤压手工塑形的花瓣，最后系上温润的棉质丝带，让开启礼盒的瞬间便能感受到手作的郑重。"
+    },
+    {
+      "ja": "そのままスワッグや花束として壁や棚に飾るのはもちろん、包み紙を外してフラワーベースに活けていただくこともできます。",
+      "en": "Recipients can display the bouquet wrapped as a presentation piece or untie the paper to arrange the stems inside a favorite ceramic vase.",
+      "zh": "收礼人既可保留包装直接置于桌面或怀抱拍照，亦可拆开包装纸将花枝插入家中的花器长久陈设。"
+    }
+  ],
+  "poster": {
+    "src": "/images/studio/wrapping-linen-bouquet.webp",
+    "width": 900,
+    "height": 1600,
+    "alt": {
+      "ja": "和紙・リネン調の包み紙と淡いピンクのリボンで包まれた手編みの花束とメッセージカード",
+      "en": "Handmade crochet bouquet wrapped in textured paper with blush ribbon beside a blank cream note card",
+      "zh": "以肌理纸与浅粉丝带包扎的手工钩织花束与留白贺卡"
+    },
+    "isDemoStandIn": true
+  },
+  "video": {
+    "mp4": "/videos/reel-wrapping-gift.mp4",
+    "webm": "/videos/reel-wrapping-gift.webm",
+    "durationSeconds": 6,
+    "aspectRatio": "9:16",
+    "externalUrl": null
+  }
+}

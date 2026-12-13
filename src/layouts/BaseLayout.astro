@@ -37,6 +37,14 @@ const canonicalUrl = confirmedOrigin
 const ogImageUrl = confirmedOrigin
   ? `${confirmedOrigin}${withBase(ogImage)}`
   : withBase(ogImage);
+
+// Load only the webfont families needed for the active locale asynchronously (zero render-blocking)
+const googleFontUrl =
+  locale === 'ja'
+    ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&display=swap'
+    : locale === 'zh'
+      ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;500&display=swap'
+      : 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap';
 ---
 
 <!doctype html>
@@ -49,29 +57,31 @@ const ogImageUrl = confirmedOrigin
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
 
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-
-    <!-- Alternate language links for multilingual discovery -->
-    <link
-      rel="alternate"
-      hreflang="ja"
-      href={confirmedOrigin ? `${confirmedOrigin}${localePath('ja', currentPath)}` : localePath('ja', currentPath)}
-    />
-    <link
-      rel="alternate"
-      hreflang="en"
-      href={confirmedOrigin ? `${confirmedOrigin}${localePath('en', currentPath)}` : localePath('en', currentPath)}
-    />
-    <link
-      rel="alternate"
-      hreflang="zh-CN"
-      href={confirmedOrigin ? `${confirmedOrigin}${localePath('zh', currentPath)}` : localePath('zh', currentPath)}
-    />
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={confirmedOrigin ? `${confirmedOrigin}${localePath('ja', currentPath)}` : localePath('ja', currentPath)}
-    />
+    {canonicalUrl && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link
+          rel="alternate"
+          hreflang="ja"
+          href={`${confirmedOrigin}${localePath('ja', currentPath)}`}
+        />
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={`${confirmedOrigin}${localePath('en', currentPath)}`}
+        />
+        <link
+          rel="alternate"
+          hreflang="zh-CN"
+          href={`${confirmedOrigin}${localePath('zh', currentPath)}`}
+        />
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={`${confirmedOrigin}${localePath('ja', currentPath)}`}
+        />
+      </>
+    )}
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:site_name" content={SITE_CONFIG.brandName} />
@@ -91,13 +101,33 @@ const ogImageUrl = confirmedOrigin
     <link rel="icon" type="image/png" href={withBase('/images/brand/favicon-64.png')} />
     <link rel="apple-touch-icon" href={withBase('/images/brand/apple-touch-icon.png')} />
 
-    <!-- Editorial Typography (Google Fonts with preconnect & display=swap) -->
+    <!-- Preload LCP Hero Photo on Homepage -->
+    {currentPath === '' && (
+      <link
+        rel="preload"
+        as="image"
+        href={withBase('/images/brand/hero-bouquet.webp')}
+        type="image/webp"
+      />
+    )}
+
+    <!-- Editorial Typography (Non-render-blocking async font loading with fallback swap) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href={googleFontUrl}
     />
+    <link
+      href={googleFontUrl}
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href={googleFontUrl} rel="stylesheet" />
+    </noscript>
   </head>
   <body>
     <a class="skip-link" href="#main-content">{ui.a11y.skipToContent}</a>

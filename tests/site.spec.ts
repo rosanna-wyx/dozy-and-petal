@@ -15,8 +15,7 @@ const VIEWPORTS = [
 ];
 
 const SCREENSHOT_DIR =
-  process.env.SHOT_DIR ||
-  '/Users/wangyuanxuan/.gemini/antigravity/brain/b2a8d303-4d07-4eb6-8df6-bef11ac74d8e/scratch/shots-pass2';
+  process.env.SHOT_DIR || path.resolve(process.cwd(), 'test-results/screenshots');
 
 test.beforeAll(() => {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
